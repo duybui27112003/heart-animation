@@ -1,0 +1,123 @@
+body {
+  margin: 0;
+  background: #f7f7f7;
+  font-family: monospace;
+  user-select: none;
+}
+
+/* Khung game */
+.game {
+  width: 900px;
+  height: 400px;
+  margin: 50px auto;
+  position: relative;
+  overflow: hidden;
+
+  background-image: url("anhnen.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+  filter: brightness(0.7);
+}
+
+/* Khủng long */
+.dino {
+width: 60px;        /* chỉnh theo ảnh */
+  height: 60px;
+  position: absolute;
+  bottom: 0;
+  left: 50px;
+
+  background-image: url("dino.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.jump {
+  animation: jump 0.6s ease-out;
+}
+
+@keyframes jump {
+  0%   { bottom: 0; }
+  50%  { bottom: 90px; }
+  100% { bottom: 0; }
+}
+
+/* Xương rồng */
+.cactus {
+  width: 40px;              /* chỉnh theo kích thước ảnh */
+  height: 60px;
+
+  background-image: url("cactus.png");
+  background-size: contain; /* giữ tỉ lệ ảnh */
+  background-repeat: no-repeat;
+  background-position: center bottom;
+
+  position: absolute;
+  bottom: 0;
+  right: -40px;
+
+  
+}
+
+@keyframes move {
+  from { right: -20px; }
+  to   { right: 820px; }
+}
+
+/* Điểm */
+.score {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 18px;
+}
+
+/* Game over */
+.game-over {
+  position: absolute;
+  width: 100%;
+  top: 35%;
+  text-align: center;
+  display: none;
+}
+
+.game-over img {
+  width: 220px;     /* chỉnh theo ảnh */
+  margin-bottom: 15px;
+}
+.start-screen,
+.game-over {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.start-screen button,
+.game-over button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ff7aa2;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.start-screen button:hover,
+.game-over button:hover {
+  transform: scale(1.1);
+}
+
+.game-over {
+  display: none;
+}
